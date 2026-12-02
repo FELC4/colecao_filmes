@@ -1,0 +1,7 @@
+[
+  { "id": 1, "name": "Interstellar", "genre": "Ficção científica", "minutes": 169 },
+  { "id": 2, "name": "O Rei Leão", "genre": "Animação", "minutes": 88 },
+  { "id": 3, "name": "Pulp Fiction", "genre": "Drama", "minutes": 154 },
+  { "id": 4, "name": "Toy Story", "genre": "Animação", "minutes": 81 },
+  { "id": 5, "name": "Mad Max: Fury Road", "genre": "Ação", "minutes": 120 }
+]
