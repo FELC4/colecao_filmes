@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import Item from "./Item.jsx";
+import Formulario from "./Formulario.jsx";
 
 const API = "http://localhost:3000/api/filmes";
 
@@ -19,13 +20,17 @@ function App() {
       .finally(() => setLoading(false));
   }, []);
 
+function adicionar(novo) {
+  setFilmes((anteriores) => [...anteriores, novo]);
+}
+
   if (loading) return <p>A carregar...</p>;
   if (error) return <p style={{ color: "red" }}>Erro: {error}</p>;
 
   return (
     <main>
       <h1>FILM - Filmes Ilegais sem Licença ou Manutenção</h1>
-
+      <Formulario onAdd={adicionar} />
       <ul>
         {filmes.map((filme) => (
           <Item key={filme.id} filme={filme} />
