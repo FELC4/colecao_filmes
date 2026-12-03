@@ -28,5 +28,11 @@
     "name": "Mad Max: Fury Road",
     "genre": "Ação",
     "minutes": 120
+  },
+  {
+    "id": 6,
+    "name": "Matrix",
+    "genre": "Ficção científica",
+    "minutes": 136
   }
 ]
