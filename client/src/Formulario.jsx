@@ -62,7 +62,7 @@ function Formulario({ onAdd }) {
       <button type="submit" disabled={sending}>
         {sending ? "A enviar..." : "Adicionar"}
       </button>
-      {error && <p style={{ color: "red" }}>{error}</p>}
+      {error && <p className="erro">{error}</p>}
     </form>
   );
 }

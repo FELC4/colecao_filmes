@@ -1,32 +1,259 @@
+:root {
+  --bg: #0d0f1a;
+  --bg-2: #151933;
+  --card: rgba(255, 255, 255, 0.05);
+  --card-hover: rgba(255, 255, 255, 0.09);
+  --borda: rgba(255, 255, 255, 0.1);
+  --texto: #eceef8;
+  --texto-suave: #9aa0be;
+  --ouro: #ffb703;
+  --ouro-2: #fb8500;
+  --perigo: #ff5d73;
+  --raio: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
-  font-family: system-ui, sans-serif;
-  max-width: 640px;
-  margin: 0 auto;
-  padding: 24px 16px;
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
   line-height: 1.5;
-  color: #1d2327;
-  background: #f6f7f4;
+  color: var(--texto);
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(251, 133, 0, 0.18), transparent 60%),
+    radial-gradient(800px 500px at -10% 10%, rgba(99, 102, 241, 0.22), transparent 60%),
+    linear-gradient(180deg, var(--bg-2), var(--bg) 420px);
+  background-attachment: fixed;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 48px 20px 64px;
+}
+
+/* ---------- Título ---------- */
+h1 {
+  margin: 0 0 28px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(26px, 5vw, 38px);
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  background: linear-gradient(90deg, var(--ouro), var(--ouro-2) 60%, #ff7b54);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Controlos ---------- */
+input,
+select {
+  font: inherit;
+  color: var(--texto);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  padding: 10px 12px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+input::placeholder {
+  color: var(--texto-suave);
+}
+
+select option {
+  color: #111;
+  background: #fff;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--ouro);
+  box-shadow: 0 0 0 3px rgba(255, 183, 3, 0.2);
+  background: rgba(255, 255, 255, 0.09);
 }
 
 button {
   font: inherit;
-  margin: 0 6px 6px 0;
-  padding: 4px 12px;
+  font-weight: 600;
   cursor: pointer;
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 18px;
+  transition: transform 0.12s, box-shadow 0.15s, background 0.15s, opacity 0.15s;
 }
 
-input {
-  font: inherit;
-  padding: 4px 8px;
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ---------- Formulário ---------- */
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 18px;
+  margin-bottom: 18px;
+  background: var(--card);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  backdrop-filter: blur(8px);
+}
+
+form input,
+form select {
+  flex: 1 1 140px;
+  min-width: 0;
+}
+
+form button {
+  color: #1a1200;
+  background: linear-gradient(135deg, var(--ouro), var(--ouro-2));
+  box-shadow: 0 6px 18px rgba(251, 133, 0, 0.3);
+}
+
+form button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(251, 133, 0, 0.4);
+}
+
+form p {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+/* ---------- Filtros ---------- */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filtros select {
+  flex: 0 1 220px;
+}
+
+.filtros input {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.contagem {
+  margin: 14px 2px 10px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.erro {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  color: #ffd5db;
+  background: rgba(255, 93, 115, 0.14);
+  border: 1px solid rgba(255, 93, 115, 0.4);
+  border-radius: 10px;
+}
+
+/* ---------- Lista ---------- */
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+li {
+  --cor: var(--ouro);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: var(--card);
+  border: 1px solid var(--borda);
+  border-left: 4px solid var(--cor);
+  border-radius: var(--raio);
+  transition: transform 0.15s, background 0.15s, box-shadow 0.15s;
+}
+
+li:hover {
+  transform: translateX(3px);
+  background: var(--card-hover);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+li[data-genero="Ação"] { --cor: #ff6b4a; }
+li[data-genero="Animação"] { --cor: #38bdf8; }
+li[data-genero="Comédia"] { --cor: #facc15; }
+li[data-genero="Drama"] { --cor: #c084fc; }
+li[data-genero="Ficção científica"] { --cor: #2dd4bf; }
+li[data-genero="Terror"] { --cor: #f43f5e; }
+
+.info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.titulo {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.genero {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 10px;
+  color: var(--cor);
+  background: color-mix(in srgb, var(--cor) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--cor) 45%, transparent);
+  border-radius: 999px;
+}
+
+.duracao {
+  font-size: 13px;
+  color: var(--texto-suave);
 }
 
 .strong {
-  margin-left: 6px;
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #fff;
-  background: #a33b2b;
-  padding: 1px 6px;
-  border-radius: 3px;
+  background: linear-gradient(135deg, #e11d48, #fb7185);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.apagar {
+  padding: 7px 14px;
+  font-size: 13px;
+  color: var(--perigo);
+  background: transparent;
+  border: 1px solid rgba(255, 93, 115, 0.45);
+}
+
+.apagar:hover {
+  color: #fff;
+  background: var(--perigo);
+  border-color: var(--perigo);
+}
+
+@media (max-width: 480px) {
+  main {
+    padding-top: 32px;
+  }
+  li {
+    flex-wrap: wrap;
+  }
 }

@@ -49,14 +49,14 @@ async function apagar(id) {
       f.name.toLowerCase().includes(pesquisa.trim().toLowerCase())
   );
 
-  if (loading) return <p>A carregar...</p>;
-  if (error) return <p style={{ color: "red" }}>Erro: {error}</p>;
+  if (loading) return <main><p className="contagem">A carregar...</p></main>;
+  if (error) return <main><p className="erro">Erro: {error}</p></main>;
 
   return (
     <main>
       <h1>FILM - Filmes Ilegais sem Licença ou Manutenção</h1>
       <Formulario onAdd={adicionar} />
-      <div>
+      <div className="filtros">
         <select value={genero} onChange={(e) => setGenero(e.target.value)}>
           <option value="">Todos os géneros</option>
           {generos.map((g) => (
@@ -71,10 +71,10 @@ async function apagar(id) {
           onChange={(e) => setPesquisa(e.target.value)}
         />
       </div>
-      <p>
+      <p className="contagem">
         A mostrar {visiveis.length} de {filmes.length}
       </p>
-      {deleteError && <p style={{ color: "red" }}>{deleteError}</p>}
+      {deleteError && <p className="erro">{deleteError}</p>}
       <ul>
         {visiveis.map((filme) => (
           <Item key={filme.id} filme={filme} onDelete={apagar} />
