@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const API = "http://localhost:3000/api/filmes";
+const API = "/api/filmes";
 const GENEROS = ["Ação", "Animação", "Comédia", "Drama", "Ficção científica", "Terror"];
 
 function Formulario({ onAdd }) {

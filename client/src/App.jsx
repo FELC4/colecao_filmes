@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import Item from "./Item.jsx";
 import Formulario from "./Formulario.jsx";
 
-const API = "http://localhost:3000/api/filmes";
+const API = "/api/filmes";
 
 function App() {
   const [filmes, setFilmes] = useState([]);
